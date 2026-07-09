@@ -4,25 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Brumarte | Reservations</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <header class="page-header">
-      <div class="logo-bar container">
-        <a class="logo-box" href="home.html" aria-label="Brumarte home">
-          <img src="assets/logo.png" alt="Brumarte logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-          <span class="logo-text">BRUMARTE</span>
-        </a>
-      </div>
+
 
       <nav class="nav container">
-        <a class="brand" href="home.html">Brumarte</a>
+        <a class="brand" href="home.html">
+          <img class="nav-logo" src="assets/logo.png" alt="Brumarte logo" />
+          Brumarte
+        </a>
+
         <div class="nav-links">
           <a href="home.html">Home</a>
           <a href="about.html">About</a>
@@ -34,20 +37,134 @@
 
     <main class="container page-content">
       <section class="page-section">
-        <p class="eyebrow">Reserve your table</p>
-        <h1>Book your evening at Brumarte.</h1>
-        <p>
-          Call us at +389 75 444 711 or visit us at Boris Kidrich 21, Tetovo.
-        </p>
-        <a class="btn btn-primary" href="tel:+38975444711">Call to reserve</a>
+        <div class="reservation-hero">
+          <p class="eyebrow">Reserve your table</p>
+          <h1>Book your evening at Brumarte.</h1>
+          <p class="lead">
+            Call us at <a class="link-accent" href="tel:+38975444711">+389 75 444 711</a>
+            or complete the form below.
+          </p>
+        </div>
+
+        <div class="reservation-grid">
+          <div class="card reservation-card">
+            <h2>Reservation request</h2>
+
+            <form id="reservationForm" class="reservation-form" novalidate>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    autocomplete="name"
+                    placeholder="Your name"
+                  />
+                  <small class="field-error" data-error-for="name"></small>
+                </label>
+
+                <label class="field">
+                  <span>Phone or Email</span>
+                  <input
+                    type="text"
+                    name="contact"
+                    required
+                    placeholder="e.g. +389... or name@email.com"
+                  />
+                  <small class="field-error" data-error-for="contact"></small>
+                </label>
+
+                <label class="field">
+                  <span>Date</span>
+                  <input type="date" name="date" required />
+                  <small class="field-error" data-error-for="date"></small>
+                </label>
+
+                <label class="field">
+                  <span>Time</span>
+                  <select name="time" required>
+                    <option value="">Select a time</option>
+                  </select>
+                  <small class="field-error" data-error-for="time"></small>
+                </label>
+
+                <label class="field">
+                  <span>Party size</span>
+                  <input
+                    type="number"
+                    name="partySize"
+                    required
+                    min="1"
+                    max="20"
+                    placeholder="1-20"
+                  />
+                  <small class="field-error" data-error-for="partySize"></small>
+                </label>
+
+                <label class="field full">
+                  <span>Notes (optional)</span>
+                  <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="Allergies, high chair, celebration..."
+                  ></textarea>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Request reservation</button>
+                <a class="btn btn-secondary" href="tel:+38975444711">Call instead</a>
+              </div>
+
+              <p id="reservationStatus" class="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="card reservation-card reservation-side">
+            <h2>Available times</h2>
+            <p class="muted">
+              Choose a date to see time slots. This demo stores reservations in your browser.
+            </p>
+
+            <div class="slot-wrap">
+              <div class="slot-row" id="slotRow"></div>
+            </div>
+
+            <div class="quick-info">
+              <h3>Address</h3>
+              <p>Boris Kidrich 21, Tetovo.</p>
+              <h3>Hours</h3>
+              <p>Mon–Thu 11:00–22:00 • Fri–Sat 11:00–00:00 • Sun 11:00–22:00</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="my-reservations" aria-labelledby="myReservationsTitle">
+          <div class="my-reservations-header">
+            <h2 id="myReservationsTitle">My reservations</h2>
+            <button class="btn btn-secondary" id="clearAllBtn" type="button">
+              Clear all
+            </button>
+          </div>
+
+          <div id="reservationsList" class="reservations-list" aria-live="polite"></div>
+
+          <p id="noReservations" class="muted" style="display:none; margin-top:1rem;">
+            No saved reservations yet.
+          </p>
+        </section>
       </section>
     </main>
 
     <footer class="footer">
       <div class="container footer-inner">
         <p>© 2026 Brumarte. Crafted for unforgettable evenings.</p>
-        <a href="#">Back to top</a>
       </div>
     </footer>
+
+    <script src="reservation.js"></script>
   </body>
 </html>
+
+
